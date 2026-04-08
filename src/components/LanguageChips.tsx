@@ -1,15 +1,21 @@
-import React from 'react'
+import type { JSX } from 'react'
+import type { Language } from '../languages'
+
+type LanguageChipsProps = {
+    languages:Language[],
+    wrongGuessCount: number
+}
 
 export default function LanguageChips({
     languages,
     wrongGuessCount
-}) {
-    const languageElements = languages.map((lang, index) => {
-        const styles = {
+}:LanguageChipsProps):JSX.Element {
+    const languageElements:JSX.Element[] = languages.map((lang: Language, index: number):JSX.Element => {
+        const styles:Omit<Language, "name"> = {
             backgroundColor: lang.backgroundColor,
             color: lang.color
         }
-        const isLanguageLost = index < wrongGuessCount
+        const isLanguageLost:boolean = index < wrongGuessCount
         return (
             <span
                 className={`chip ${isLanguageLost ? "wrong" : ""}`}

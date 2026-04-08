@@ -1,7 +1,6 @@
-import React, { useState } from 'react'
-import { languages } from './lenguages'
-import { clsx } from 'clsx'
-import { getFarewellText, randomWord } from './utils'
+import { useState } from 'react'
+import { languages } from './languages'
+import { randomWord } from './utils'
 import ConfettiContainer from './components/ConfettiContainer'
 import Header from './components/Header'
 import GameStatus from './components/GameStatus'
@@ -22,32 +21,27 @@ export default function App() {
   const isGameWon: boolean = currentWord.split("").every((letter: string): boolean => guessedLetters.includes(letter))
   const isGameLost: boolean = wrongGuessCount >= numGuessesLeft
   const isGameOver: boolean = isGameWon || isGameLost
-  const lastGuessedLetter: string = guessedLetters[guessedLetters.length - 1]
-  const isLastGuessIncorrect: boolean = lastGuessedLetter && !currentWord.includes(lastGuessedLetter)
+  const lastGuessedLetter: string | undefined = guessedLetters[guessedLetters.length - 1]
+  const isLastGuessIncorrect: boolean = lastGuessedLetter ? !currentWord.includes(lastGuessedLetter): false
 
-
-  function addGuessedLetter(letter:string):void {
-    setGuessedLetters((prevLetters:string[]):string[] =>
+  function addGuessedLetter(letter: string): void {
+    setGuessedLetters((prevLetters: string[]): string[] =>
       prevLetters.includes(letter) ? prevLetters : [...prevLetters, letter])
   }
 
-  function resetGame():void {
+  function resetGame(): void {
     setCurrentWord(randomWord())
     setGuessedLetters([])
   }
-
-
-
-
 
   return (
     <>
 
       <main>
-        <ConfettiContainer isGameWon={isGameWon}/>
+        <ConfettiContainer isGameWon={isGameWon} />
         <Header />
 
-        <GameStatus 
+        <GameStatus
           isGameWon={isGameWon}
           isGameLost={isGameLost}
           isGameOver={isGameOver}
@@ -55,18 +49,18 @@ export default function App() {
           wrongGuessCount={wrongGuessCount}
         />
 
-        <LanguageChips 
+        <LanguageChips
           languages={languages}
           wrongGuessCount={wrongGuessCount}
-          />
+        />
 
-        <WordLetters 
+        <WordLetters
           currentWord={currentWord}
           isGameLost={isGameLost}
           guessedLetters={guessedLetters}
         />
 
-        <AriaLiveStatus 
+        <AriaLiveStatus
           currentWord={currentWord}
           lastGuessedLetter={lastGuessedLetter}
           guessedLetters={guessedLetters}
@@ -74,12 +68,12 @@ export default function App() {
         />
 
         <Keyboard
-        alphabet={alphabet}
-        guessedLetters={guessedLetters}
-        currentWord={currentWord}
-        isGameOver={isGameOver}
-        addGuessedLetter={addGuessedLetter}
-         />
+          alphabet={alphabet}
+          guessedLetters={guessedLetters}
+          currentWord={currentWord}
+          isGameOver={isGameOver}
+          addGuessedLetter={addGuessedLetter}
+        />
 
         <NewGameButton
           isGameOver={isGameOver}

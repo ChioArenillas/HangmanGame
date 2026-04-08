@@ -1,6 +1,14 @@
-import React from 'react'
-import { languages } from '../lenguages'
+import { languages } from '../languages'
 import { getFarewellText } from '../utils'
+import type { JSX } from 'react'
+
+type GameStatusProps = {
+    isGameWon: boolean,
+    isGameLost: boolean,
+    isGameOver: boolean,
+    isLastGuessIncorrect: boolean,
+    wrongGuessCount: number
+}
 
 export default function GameStatus({
     isGameWon,
@@ -8,7 +16,7 @@ export default function GameStatus({
     isGameOver,
     isLastGuessIncorrect,
     wrongGuessCount
-}) {
+}:GameStatusProps): JSX.Element {
   return (
         <section aria-live='polite' role='status' className='game-status'>
           {!isGameOver && isLastGuessIncorrect &&

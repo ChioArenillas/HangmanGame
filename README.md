@@ -2,13 +2,13 @@
 
 ## 🧩 Description
 
-Hang Man Game is an interactive game built with React and TypeScript where the user must guess a hidden word letter by letter before running out of attempts.
+Hang Man Game is an interactive game built with TypeScript that leverages game state management and component-based architecture to handle both logic and UI. Players guess a hidden word by selecting letters, while the game state updates dynamically with each correct or incorrect guess. 
 
-Each incorrect guess removes a "language", and the game ends when the word is completed or no attempts remain.
+The user must guess a hidden word letter by letter before running out of attempts. Each incorrect guess removes a "language", and the game ends when the word is completed or no attempts remain.
 
 ## 🚀 Live Demo
 
-
+https://hangman-game-murex-eight.vercel.app/
 
 ## 🚀 Technologies
 
